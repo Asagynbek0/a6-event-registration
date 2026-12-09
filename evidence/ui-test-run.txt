@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/a6/code
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 12 items
+
+tests/test_ui.py::test_tc01 PASSED                                       [  8%]
+tests/test_ui.py::test_tc02 PASSED                                       [ 16%]
+tests/test_ui.py::test_tc03 PASSED                                       [ 25%]
+tests/test_ui.py::test_tc04 PASSED                                       [ 33%]
+tests/test_ui.py::test_tc05 PASSED                                       [ 41%]
+tests/test_ui.py::test_tc06 PASSED                                       [ 50%]
+tests/test_ui.py::test_tc07 PASSED                                       [ 58%]
+tests/test_ui.py::test_tc08 PASSED                                       [ 66%]
+tests/test_ui.py::test_tc09 PASSED                                       [ 75%]
+tests/test_ui.py::test_tc10 PASSED                                       [ 83%]
+tests/test_ui.py::test_tc11 PASSED                                       [ 91%]
+tests/test_ui.py::test_tc12 PASSED                                       [100%]
+
+============================== 12 passed in 7.36s ==============================

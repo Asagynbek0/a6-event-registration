@@ -1,0 +1,38 @@
+{
+ "F01_null": {
+  "ok": false,
+  "errors": {
+   "form": "SAVE_FAILED"
+  }
+ },
+ "F01_object": {
+  "ok": false,
+  "errors": {
+   "form": "SAVE_FAILED"
+  }
+ },
+ "F02": {
+  "result": {
+   "ok": false,
+   "errors": {
+    "form": "SAVE_FAILED"
+   }
+  },
+  "storedAfter": "[{\"eventId\":\"E1\",\"email\":\"x@example.com\",\"code\":\"E1-1\"}, oops"
+ },
+ "F04": "E1-3",
+ "F05": {
+  "ok": false,
+  "errors": {
+   "email": "DUPLICATE"
+  }
+ },
+ "F07_nfd": true,
+ "F07_Adot": true,
+ "F08": [
+  true,
+  true
+ ]
+}
+F01 list() on corrupt storage (page load): []
+F03 blocked storage -> {"form":"SAVE_FAILED"} list: []

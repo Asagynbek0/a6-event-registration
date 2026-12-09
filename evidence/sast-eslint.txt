@@ -1,0 +1,11 @@
+
+/home/claude/a6/code/src/ui.js
+  34:22  warning  Generic Object Injection Sink  security/detect-object-injection
+  34:47  warning  Generic Object Injection Sink  security/detect-object-injection
+  35:65  warning  Generic Object Injection Sink  security/detect-object-injection
+
+✖ 3 problems (0 errors, 3 warnings)
+
+--- grep dangerous sinks ---
+no dangerous DOM/eval sinks found
+no secrets patterns found

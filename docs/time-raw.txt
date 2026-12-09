@@ -11,3 +11,6 @@ end lowcode-testing-run1 23:35:18
 start lowcode-debugging 23:35:18
 end lowcode-debugging+retest 23:40:33
 lowcode setup+impl approx split: setup 23:10-23:21 (sheet typing issues, OAuth, error 400), implementation 23:21-23:29
+start security 23:41:28
+start code-debugging(review-fixes) 23:44:09
+end code-debugging(review-fixes) 23:44:43

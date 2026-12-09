@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: TC-01 normal registration
+ok 1 - TC-01 normal registration
+  ---
+  duration_ms: 4.020077
+  type: 'test'
+  ...
+# Subtest: TC-02 empty name
+ok 2 - TC-02 empty name
+  ---
+  duration_ms: 0.880467
+  type: 'test'
+  ...
+# Subtest: TC-03 invalid e-mail
+ok 3 - TC-03 invalid e-mail
+  ---
+  duration_ms: 0.360538
+  type: 'test'
+  ...
+# Subtest: TC-04 name of exactly 2 chars accepted
+ok 4 - TC-04 name of exactly 2 chars accepted
+  ---
+  duration_ms: 0.159425
+  type: 'test'
+  ...
+# Subtest: TC-05 name of 1 char rejected
+ok 5 - TC-05 name of 1 char rejected
+  ---
+  duration_ms: 0.147711
+  type: 'test'
+  ...
+# Subtest: TC-06 duplicate e-mail ignoring case and spaces
+ok 6 - TC-06 duplicate e-mail ignoring case and spaces
+  ---
+  duration_ms: 0.111684
+  type: 'test'
+  ...
+# Subtest: TC-07 same person, different event allowed
+ok 7 - TC-07 same person, different event allowed
+  ---
+  duration_ms: 0.133181
+  type: 'test'
+  ...
+# Subtest: TC-08 last seat
+ok 8 - TC-08 last seat
+  ---
+  duration_ms: 0.119067
+  type: 'test'
+  ...
+# Subtest: TC-09 event full
+ok 9 - TC-09 event full
+  ---
+  duration_ms: 0.257015
+  type: 'test'
+  ...
+# Subtest: TC-10 closed event
+ok 10 - TC-10 closed event
+  ---
+  duration_ms: 0.29945
+  type: 'test'
+  ...
+# Subtest: TC-11 HTML/script in name rejected
+ok 11 - TC-11 HTML/script in name rejected
+  ---
+  duration_ms: 0.223097
+  type: 'test'
+  ...
+# Subtest: TC-12 storage failure
+ok 12 - TC-12 storage failure
+  ---
+  duration_ms: 0.145193
+  type: 'test'
+  ...
+# Subtest: R-F01 non-array storage does not crash; save refused
+ok 13 - R-F01 non-array storage does not crash; save refused
+  ---
+  duration_ms: 0.650146
+  type: 'test'
+  ...
+# Subtest: R-F02 corrupt JSON is never overwritten
+ok 14 - R-F02 corrupt JSON is never overwritten
+  ---
+  duration_ms: 0.405276
+  type: 'test'
+  ...
+# Subtest: R-F03 blocked storage reports SAVE_FAILED instead of crashing
+ok 15 - R-F03 blocked storage reports SAVE_FAILED instead of crashing
+  ---
+  duration_ms: 0.170058
+  type: 'test'
+  ...
+# Subtest: R-F04 code is max+1, never reused
+ok 16 - R-F04 code is max+1, never reused
+  ---
+  duration_ms: 0.176387
+  type: 'test'
+  ...
+# Subtest: R-F05 duplicate check normalizes stored e-mails
+ok 17 - R-F05 duplicate check normalizes stored e-mails
+  ---
+  duration_ms: 0.263097
+  type: 'test'
+  ...
+# Subtest: R-F07 decomposed (NFD) names and 60 astral-free chars accepted; 61 rejected
+ok 18 - R-F07 decomposed (NFD) names and 60 astral-free chars accepted; 61 rejected
+  ---
+  duration_ms: 0.104738
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82.008033

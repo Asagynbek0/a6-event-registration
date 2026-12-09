@@ -1,0 +1,28 @@
+{
+ "F01_null": "THROWS: Cannot read properties of null (reading 'filter')",
+ "F01_object": "THROWS: registrations.filter is not a function",
+ "F02": {
+  "result": "E1-1",
+  "storedAfter": "[{\"id\":\"E1-1\",\"eventId\":\"E1\",\"fullName\":\"Alinur\",\"email\":\"alinur@example.com\",\"code\":\"E1-1\",\"createdAt\":\"2026-12-09T18:43:49.935Z\"}]"
+ },
+ "F04": "E1-2",
+ "F05": {
+  "ok": true,
+  "code": "E1-2",
+  "seatsLeft": 1,
+  "registration": {
+   "id": "E1-2",
+   "eventId": "E1",
+   "fullName": "Alinur",
+   "email": "alinur@example.com",
+   "code": "E1-2",
+   "createdAt": "2026-12-09T18:43:49.938Z"
+  }
+ },
+ "F07_nfd": false,
+ "F07_Adot": true,
+ "F08": [
+  true,
+  true
+ ]
+}

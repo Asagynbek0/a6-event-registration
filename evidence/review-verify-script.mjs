@@ -1,0 +1,18 @@
+import { EVENTS } from "/home/claude/a6/code/src/data.js";
+import { register } from "/home/claude/a6/code/src/registration.js";
+import { LocalStore } from "/home/claude/a6/code/src/store.js";
+import { validateRegistration } from "/home/claude/a6/code/src/validation.js";
+const fake = (init) => { const m = new Map(init===undefined?[]:[["seo.registrations.v1", init]]); return { getItem:k=>m.has(k)?m.get(k):null, setItem:(k,v)=>m.set(k,v), removeItem:k=>m.delete(k), _m:m }; };
+const T="2026-12-10"; const out={};
+const tryReg=(s)=>{ try { return register(s, EVENTS, {fullName:"Alinur", email:"alinur@example.com", eventId:"E1"}, T); } catch(e){ return "THROWS: "+e.message; } };
+out.F01_null = tryReg(new LocalStore(() => fake("null")));
+out.F01_object = tryReg(new LocalStore(() => fake("{}")));
+const f2 = fake('[{"eventId":"E1","email":"x@example.com","code":"E1-1"}, oops'); const r2 = tryReg(new LocalStore(() => f2)); out.F02 = {result: r2.code||r2, storedAfter: f2._m.get("seo.registrations.v1")};
+const f4 = fake(JSON.stringify([{eventId:"E1",email:"a@example.com",code:"E1-2",id:"E1-2"}])); out.F04 = tryReg(new LocalStore(() => f4)).code;
+const f5 = fake(JSON.stringify([{eventId:"E1",email:"ALINUR@example.com",code:"E1-1",id:"E1-1"}])); out.F05 = tryReg(new LocalStore(() => f5));
+out.F07_nfd = validateRegistration({fullName:"Älia", email:"a@b.co", eventId:"E1"}).ok;
+out.F07_Adot = validateRegistration({fullName:"A.", email:"a@b.co", eventId:"E1"}).ok;
+out.F08 = ["a@b..c", "<script>@x.y"].map(e=>validateRegistration({fullName:"Al", email:e, eventId:"E1"}).ok);
+console.log(JSON.stringify(out,null,1));
+const s1 = new LocalStore(() => fake("null")); console.log("F01 list() on corrupt storage (page load):", JSON.stringify(s1.list()));
+const blocked = new LocalStore(() => { throw new DOMException("blocked", "SecurityError"); }); console.log("F03 blocked storage ->", JSON.stringify(register(blocked, EVENTS, {fullName:"Alinur", email:"alinur@example.com", eventId:"E1"}, T).errors), "list:", JSON.stringify(blocked.list()));
