@@ -72,3 +72,39 @@ test("TC-12 storage failure", () => {
   assert.deepEqual(reg(s, "Alinur", "alinur@example.com", "E1").errors, { form: "SAVE_FAILED" });
   assert.equal(s.list().length, 0);
 });
+
+// ---- Regression tests for agentic review findings (Task #05) ----
+import { LocalStore, STORAGE_KEY } from "../src/store.js";
+const fakeStorage = (raw) => { const m = new Map(raw === undefined ? [] : [[STORAGE_KEY, raw]]); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k), m }; };
+
+test("R-F01 non-array storage does not crash; save refused", () => {
+  for (const raw of ["null", "{}", "\"x\"", "5"]) {
+    const s = new LocalStore(() => fakeStorage(raw));
+    assert.deepEqual(s.list(), []);
+    assert.deepEqual(reg(s, "Alinur", "alinur@example.com", "E1").errors, { form: "SAVE_FAILED" });
+  }
+});
+test("R-F02 corrupt JSON is never overwritten", () => {
+  const raw = '[{"eventId":"E1","email":"x@example.com","code":"E1-1"}, oops';
+  const st = fakeStorage(raw);
+  assert.deepEqual(reg(new LocalStore(() => st), "Alinur", "alinur@example.com", "E1").errors, { form: "SAVE_FAILED" });
+  assert.equal(st.m.get(STORAGE_KEY), raw);
+});
+test("R-F03 blocked storage reports SAVE_FAILED instead of crashing", () => {
+  const s = new LocalStore(() => { throw new Error("SecurityError"); });
+  assert.deepEqual(s.list(), []);
+  assert.deepEqual(reg(s, "Alinur", "alinur@example.com", "E1").errors, { form: "SAVE_FAILED" });
+});
+test("R-F04 code is max+1, never reused", () => {
+  const s = new MemoryStore([{ eventId: "E1", email: "a@example.com", code: "E1-2", id: "E1-2" }]);
+  assert.equal(reg(s, "Alinur", "alinur@example.com", "E1").code, "E1-3");
+});
+test("R-F05 duplicate check normalizes stored e-mails", () => {
+  const st = fakeStorage(JSON.stringify([{ eventId: "E1", email: "ALINUR@example.com", code: "E1-1", id: "E1-1" }]));
+  assert.deepEqual(reg(new LocalStore(() => st), "Alinur", "alinur@example.com", "E1").errors, { email: "DUPLICATE" });
+});
+test("R-F07 decomposed (NFD) names and 60 astral-free chars accepted; 61 rejected", () => {
+  assert.equal(reg(new MemoryStore(), "Älia", "alia@example.com", "E4").ok, true);
+  assert.equal(reg(new MemoryStore(), "A".repeat(60), "l60@example.com", "E4").ok, true);
+  assert.deepEqual(reg(new MemoryStore(), "A".repeat(61), "l61@example.com", "E4").errors, { fullName: "NAME_INVALID" });
+});

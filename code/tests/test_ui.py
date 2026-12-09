@@ -18,7 +18,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 def url():
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    yield f"http://127.0.0.1:{srv.server_address[1]}/index.html"
+    yield f"http://127.0.0.1:{srv.server_address[1]}/index.html?today=2026-12-10"  # pinned date (review F-09)
     srv.shutdown()
 
 @pytest.fixture(scope="session")
