@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Event Organizer</title>
+</head>
+<body>
+  <h1>Student Event Organizer</h1>
+  <table id="events"><thead><tr><th>ID</th><th>Event</th><th>Capacity</th><th>Deadline</th></tr></thead><tbody></tbody></table>
+  <script>
+    const EVENTS = [
+      { id: "E1", title: "AI Club Meetup", capacity: 3, deadline: "2027-01-31" },
+      { id: "E2", title: "Hackathon Briefing", capacity: 2, deadline: "2027-01-31" },
+      { id: "E3", title: "Career Talk (closed)", capacity: 50, deadline: "2026-12-01" },
+      { id: "E4", title: "Python Workshop", capacity: 10, deadline: "2027-01-31" }
+    ];
+    const tb = document.querySelector("#events tbody");
+    EVENTS.forEach(e => { const tr = tb.insertRow(); [e.id, e.title, e.capacity, e.deadline].forEach(v => tr.insertCell().textContent = v); });
+  </script>
+</body>
+</html>
