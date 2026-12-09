@@ -24,7 +24,7 @@ Times come from timestamps written during the work (`docs/time-raw.txt`) and git
 | Maintainability | Small modules (≈150 lines), separation validation/logic/UI, diffable in git, code review by agent possible | Logic spread over column dialogs; expressions hidden in UI; a setting silently not saved (LC-D1) | LC-D1, review log |
 | Security controls | CSP, textContent output, SAST/DAST/SCA possible; **no server authority** (client can edit storage) | Platform auth, table permissions (read-only / add-only), rules enforced against shared sheet; **broad OAuth scope** to all Drive | `06-security.md` |
 | Data sharing / multi-user | Single browser only (localStorage) | Real shared data in Google Sheet, works on phones | — |
-| Portability / versioning | Plain files, git history (8 commits), runs anywhere with a static server | Definition locked in AppSheet; no export on free plan; versioning only inside the editor | `lowcode/appsheet-config.md` |
+| Portability / versioning | Plain files, full git history, runs anywhere with a static server | Definition locked in AppSheet; no export on free plan; versioning only inside the editor | `lowcode/appsheet-config.md` |
 | Cost | 0 (static hosting free) | 0 for prototype; deployment to users requires a paid AppSheet plan / Workspace licence | platform plan |
 | Time to build (this project) | ≈ 6 min | ≈ 30 min | §1 |
 
