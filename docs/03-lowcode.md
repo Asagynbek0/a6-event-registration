@@ -25,4 +25,4 @@
 - **Defects found by the common test suite and fixed:** LC-D1 (required flag not saved → empty name stored), LC-D2 (system columns visible in the form) — see `evidence/appsheet-test-run.md`.
 
 ## Screenshots
-`evidence/screenshots/appsheet-*.png` (taken by the author on his computer, because the AppSheet runtime runs under his Google account).
+Taken by the author on his computer (the AppSheet runtime runs under his Google account):

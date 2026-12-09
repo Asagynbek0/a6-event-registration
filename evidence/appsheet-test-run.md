@@ -23,3 +23,6 @@ Defects found in the no-code build:
 - **LC-D1** Required flags for FullName/Email set in the editor were not saved → empty name stored (TC-02). Fixed by ticking *Require?* in the column dialog and re-saving; retest Pass. The invalid row `fdf4d4f8` is kept in the sheet as evidence.
 - **LC-D2** System columns (RegId, Code, CreatedAt, Confirmation) visible and editable in the form; Confirmation showed "Seats left" before saving (misleading, e.g. "E2-3. Seats left: 0" for a full event). Fixed: RegId/CreatedAt hidden, Code/Confirmation `Show_If = CONTEXT("ViewType") <> "Form"`.
 - **LC-D3** Confirmation text appears only after sync (shows stale seat count for ~5 s). Not fixed — platform behaviour, documented.
+
+## Manual check by the author (09.12.2026 23:56–24:00)
+The author registered `test / test@example.com` on E1 (saved as E1-3, E1 now full: 3/3), then opened a new form for E1 with an empty name and the same e-mail and pressed Save. AppSheet showed three rule messages at once — **"This event is full."**, **"This entry is required"**, **"This e-mail is already registered for this event."** — and did not save (screenshot `appsheet-2-form-validation-errors.png`). This independently re-confirms TC-02 (after fix), TC-06 and TC-09 on the live app.
