@@ -5,3 +5,9 @@ end code-implementation 23:08:57
 start code-testing 23:09:15
 start lowcode-setup 23:10:07
 end code-testing 23:10:44
+end lowcode-implementation 23:29:12
+start lowcode-testing 23:29:12
+end lowcode-testing-run1 23:35:18
+start lowcode-debugging 23:35:18
+end lowcode-debugging+retest 23:40:33
+lowcode setup+impl approx split: setup 23:10-23:21 (sheet typing issues, OAuth, error 400), implementation 23:21-23:29
