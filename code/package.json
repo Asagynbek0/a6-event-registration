@@ -1,0 +1,13 @@
+{
+  "name": "student-event-organizer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Assignment #06 — event registration feature (code-based implementation)",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/unit.test.js",
+    "test:ui": "python3 -m pytest tests/test_ui.py -v"
+  },
+  "license": "MIT"
+}

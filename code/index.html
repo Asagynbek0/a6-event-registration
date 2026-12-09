@@ -3,20 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Student Event Organizer</title>
+  <title>Student Event Organizer — Register</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/ui.js"></script>
 </head>
 <body>
-  <h1>Student Event Organizer</h1>
-  <table id="events"><thead><tr><th>ID</th><th>Event</th><th>Capacity</th><th>Deadline</th></tr></thead><tbody></tbody></table>
-  <script>
-    const EVENTS = [
-      { id: "E1", title: "AI Club Meetup", capacity: 3, deadline: "2027-01-31" },
-      { id: "E2", title: "Hackathon Briefing", capacity: 2, deadline: "2027-01-31" },
-      { id: "E3", title: "Career Talk (closed)", capacity: 50, deadline: "2026-12-01" },
-      { id: "E4", title: "Python Workshop", capacity: 10, deadline: "2027-01-31" }
-    ];
-    const tb = document.querySelector("#events tbody");
-    EVENTS.forEach(e => { const tr = tb.insertRow(); [e.id, e.title, e.capacity, e.deadline].forEach(v => tr.insertCell().textContent = v); });
-  </script>
+  <main>
+    <h1>Student Event Organizer</h1>
+    <p class="note">Demo with fictional data — Assignment #06 (code-based implementation).</p>
+
+    <h2>Events</h2>
+    <table id="events">
+      <thead><tr><th>ID</th><th>Event</th><th>Capacity</th><th>Seats left</th><th>Deadline</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Register</h2>
+    <form id="reg-form" novalidate>
+      <label for="fullName">Full name</label>
+      <input id="fullName" name="fullName" autocomplete="name" aria-describedby="fullName-error">
+      <p class="field-error" id="fullName-error" aria-live="polite"></p>
+
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+      <p class="field-error" id="email-error" aria-live="polite"></p>
+
+      <label for="eventId">Event</label>
+      <select id="eventId" name="eventId" aria-describedby="eventId-error">
+        <option value="">— choose —</option>
+      </select>
+      <p class="field-error" id="eventId-error" aria-live="polite"></p>
+
+      <button type="submit">Register</button>
+      <button type="button" id="reset-demo" class="secondary">Reset demo data</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
 </body>
 </html>
