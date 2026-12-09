@@ -1,0 +1,18 @@
+D1 security headers on demo server: {"content-security-policy": "MISSING", "x-content-type-options": "MISSING", "x-frame-options": "MISSING"}
+D1b CSP meta tag in page: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+D1c inline script blocked by CSP: {"executed": false}
+D2 payload in #fullName: <script>alert(1)</script>: {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #email: <script>alert(1)</script>: {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #fullName: "><img src=x onerror=alert(1)>: {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #email: "><img src=x onerror=alert(1)>: {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #fullName: javascript:alert(1): {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #email: javascript:alert(1): {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #fullName: ' OR 1=1 --: {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #email: ' OR 1=1 --: {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #fullName: {{7*7}}: {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #email: {{7*7}}: {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #fullName: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA: {"stored": false, "dialogs": 0, "injected_img": 0}
+D2 payload in #email: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA: {"stored": false, "dialogs": 0, "injected_img": 0}
+D3 tampered storage rendered: {"dialogs": 0, "img": 0, "seats_E1": "2"}
+D4 corrupt storage page renders: {"rows": 4}
+D4b save on corrupt storage: {"status": "Could not save your registration. Please try again.", "kept": "oops"}

@@ -1,0 +1,33 @@
+rules:
+  - id: dom-xss-sink
+    languages: [javascript]
+    severity: ERROR
+    message: User-controlled data may reach an HTML sink
+    pattern-either:
+      - pattern: $X.innerHTML = $Y
+      - pattern: $X.outerHTML = $Y
+      - pattern: $X.insertAdjacentHTML(...)
+      - pattern: document.write(...)
+  - id: code-eval
+    languages: [javascript]
+    severity: ERROR
+    message: Dynamic code execution
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: setTimeout("...", ...)
+  - id: unvalidated-json-from-storage
+    languages: [javascript]
+    severity: WARNING
+    message: Data parsed from localStorage is used without validation
+    patterns:
+      - pattern: JSON.parse($S.getItem(...))
+      - pattern-not-inside: |
+          $P = JSON.parse(...);
+          ...
+          sanitizeRows($P)
+  - id: hardcoded-secret
+    languages: [javascript]
+    severity: ERROR
+    message: Possible hard-coded secret
+    pattern-regex: (?i)(api[_-]?key|secret|password|token)\s*[:=]\s*["'][^"']{6,}["']
