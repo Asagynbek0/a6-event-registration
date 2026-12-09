@@ -1,0 +1,19 @@
+flowchart LR
+  U([Student]) --> F[Form: name, e-mail, event]
+  subgraph CODE["Code-based (HTML/JS)"]
+    F --> V[validation.js<br/>required · name · e-mail]
+    V -->|ok| L[registration.js<br/>event exists → deadline → capacity → duplicate → code n=max+1]
+    V -->|error| O1[ui.js: field error]
+    L -->|ok| S[(store.js<br/>localStorage)]
+    S -->|write fails / corrupt| O2[ui.js: SAVE_FAILED, values kept]
+    S -->|saved| O3[ui.js: code + seats left]
+    L -->|rule fails| O4[ui.js: CLOSED / FULL / DUPLICATE]
+  end
+  subgraph LC["Low-code (AppSheet)"]
+    F2[AppSheet form] --> R1[Require? + Valid_If<br/>FullName · Email · EventId]
+    R1 -->|ok| GS[(Google Sheet<br/>Registrations: add-only)]
+    R1 -->|error| E1[inline error text]
+    GS --> VC[virtual columns<br/>SeatsLeft · Confirmation]
+    EV[(Events: read-only)] --> R1
+  end
+  U --> F2
