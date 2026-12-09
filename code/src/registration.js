@@ -1,5 +1,5 @@
 // Core business logic: deadline, capacity, duplicate, confirmation code.
-import { validateRegistration } from "./validation.js";
+import { normalizeEmail, validateRegistration } from "./validation.js";
 
 export function seatsLeft(event, registrations) {
   const taken = registrations.filter((r) => r.eventId === event.id).length;
@@ -21,13 +21,16 @@ export function register(store, events, raw, today) {
   if (!event) return { ok: false, errors: { eventId: "EVENT_UNKNOWN" } };
   if (today > event.deadline) return { ok: false, errors: { form: "CLOSED" } };
 
-  const all = store.list();
+  let all;
+  try { all = store.list(); } catch { return { ok: false, errors: { form: "SAVE_FAILED" } }; }
   if (seatsLeft(event, all) <= 0) return { ok: false, errors: { form: "FULL" } };
-  if (all.some((r) => r.eventId === eventId && r.email === email)) {
+  if (all.some((r) => r.eventId === eventId && normalizeEmail(r.email) === email)) {
     return { ok: false, errors: { email: "DUPLICATE" } };
   }
 
-  const n = all.filter((r) => r.eventId === eventId).length + 1;
+  // max existing number + 1, so a missing/edited row can never produce a duplicate code (review F-04)
+  const used = all.filter((r) => r.eventId === eventId).map((r) => Number(String(r.code ?? "").split("-")[1]) || 0);
+  const n = Math.max(0, ...used) + 1;
   const registration = {
     id: `${eventId}-${n}`,
     eventId,

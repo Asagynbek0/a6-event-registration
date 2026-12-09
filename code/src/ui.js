@@ -9,7 +9,10 @@ const select = document.getElementById("eventId");
 const status = document.getElementById("status");
 const tbody = document.querySelector("#events tbody");
 
+// ?today=YYYY-MM-DD lets tests pin the date (review F-09); otherwise the real date is used.
 function today() {
+  const pinned = new URLSearchParams(location.search).get("today");
+  if (pinned && /^\d{4}-\d{2}-\d{2}$/.test(pinned)) return pinned;
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
@@ -54,7 +57,8 @@ form.addEventListener("submit", (ev) => {
 });
 
 document.getElementById("reset-demo").addEventListener("click", () => {
-  localStorage.removeItem("seo.registrations.v1");
+  if (!window.confirm("Delete all demo registrations?")) return;
+  try { store.clear(); } catch { /* storage blocked: nothing to clear */ }
   showErrors({});
   renderEvents();
 });
